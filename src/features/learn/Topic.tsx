@@ -27,6 +27,7 @@ function ProblemSection({ problem: p }: { problem: Problem }) {
     <section className="mt-10 border-t border-line pt-6">
       <h2 className="text-xl font-semibold">{p.level}: {p.title}</h2>
       <p className="mt-2">{p.statement}</p>
+      {p.format && <p className="mt-2 text-sm">{p.format}</p>}
       <p className="mt-2 font-mono text-sm">{p.example}</p>
       <p className="mt-2 whitespace-pre-line text-muted">{p.approach}</p>
       <p className="mt-1 text-sm text-muted">{p.complexity}</p>
@@ -81,7 +82,7 @@ export function Topic({ slug, name }: { slug: string; name: string }) {
           {lesson.theory.map(([heading, body]) => (
             <section key={heading} className="mt-6">
               <h2 className="text-lg font-semibold">{heading}</h2>
-              <p className="mt-1 text-muted">{body}</p>
+              <p className="mt-1 whitespace-pre-line text-muted">{body}</p>
             </section>
           ))}
           <h2 className="mt-10 text-xl font-semibold">{lesson.exampleTitle}</h2>
