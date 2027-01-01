@@ -44,7 +44,7 @@ export function Calendar({ done }: { done: Record<string, string> }) {
         <p className="text-muted">Completed on {selected}</p>
         {onDay(selected).length ? (
           <ul>{onDay(selected).map((t) => <li key={t.slug}>{t.name}</li>)}</ul>
-        ) : <p>othing recorded.</p>}
+        ) : <p>Nothing recorded.</p>}
       </div>
     </aside>
   );
