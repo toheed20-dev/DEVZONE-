@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CodeBlock } from "./CodeBlock";
-import { languages, lessons, type Language, type Problem } from "./lessons";
+import { languages, lessons, type Language, type Problem, type Algorithm } from "./lessons";
 import { useProgress } from "./useProgress";
 
 function LanguageTabs({ value, onChange }: { value: Language; onChange: (l: Language) => void }) {
@@ -44,6 +44,20 @@ function ProblemSection({ problem: p }: { problem: Problem }) {
   );
 }
 
+function AlgorithmSection({ algorithm: a }: { algorithm: Algorithm }) {
+  const [language, setLanguage] = useState<Language>("Python");
+
+  return (
+    <section data-algorithm className="mt-10 border-t border-line pt-6">
+      <h2 className="text-xl font-semibold">{a.name}</h2>
+      <p className="mt-2 whitespace-pre-line text-muted">{a.steps}</p>
+      <p className="mt-2 text-sm text-muted">{a.complexity}</p>
+      <LanguageTabs value={language} onChange={setLanguage} />
+      <CodeBlock code={a.code[language]} language={language} />
+    </section>
+  );
+}
+
 export function Topic({ slug, name }: { slug: string; name: string }) {
   const { ready, done, toggle } = useProgress();
   const [language, setLanguage] = useState<Language>("Python");
@@ -73,6 +87,7 @@ export function Topic({ slug, name }: { slug: string; name: string }) {
           <h2 className="mt-10 text-xl font-semibold">{lesson.exampleTitle}</h2>
           <LanguageTabs value={language} onChange={setLanguage} />
           <CodeBlock code={lesson.code[language]} language={language} />
+          {lesson.algorithms?.map((a) => <AlgorithmSection key={a.name} algorithm={a} />)}
           {lesson.problems.map((p) => <ProblemSection key={p.level} problem={p} />)}
         </>
       )}

@@ -1,14 +1,17 @@
 import { programmingBasics } from "./content/programming-basics";
+import { sorting } from "./content/sorting";
 import { strings } from "./content/strings";
 
 export const languages = ["Python", "Java", "C++", "C"] as const;
 export type Language = (typeof languages)[number];
 export type Problem = { level: "Easy" | "Medium" | "Hard"; title: string; statement: string; example: string; approach: string; complexity: string; solution: Record<Language, string> };
-export type Lesson = { theory: [string, string][]; exampleTitle: string; code: Record<Language, string>; problems: Problem[] };
+export type Algorithm = { name: string; steps: string; complexity: string; code: Record<Language, string> };
+export type Lesson = { algorithms?: Algorithm[]; theory: [string, string][]; exampleTitle: string; code: Record<Language, string>; problems: Problem[] };
 
 export const lessons: Record<string, Lesson> = {
   "programming-basics": programmingBasics,
   strings,
+  sorting,
   arrays: {
     theory: [
       ["What is it?", "An array stores elements in a contiguous block, each reached by an index starting at 0."],
