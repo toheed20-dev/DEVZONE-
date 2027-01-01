@@ -49,19 +49,80 @@ export const lessons: Record<string, Lesson> = {
 }`,
     },
     problems: [
-      { level: "Easy", title: "Running sum", statement: "Return an array where position i holds the sum of the first i + 1 values.", example: "Input: [1, 2, 3]  Output: [1, 3, 6]", approach: "Keep one total and record it after each value.", complexity: "Time O(n), extra space O(n) for the output", solution: `def running_sum(a):
+      { level: "Easy", title: "Running sum", statement: "Return an array where position i holds the sum of the first i + 1 values.", example: "Input: [1, 2, 3]  Output: [1, 3, 6]", approach: "Keep one total and record it after each value.", complexity: "Time O(n), extra space O(n) for the output", solution: {
+        Python: `def running_sum(a):
     total, out = 0, []
     for x in a:
         total += x
         out.append(total)
-    return out` },
-      { level: "Medium", title: "Maximum subarray", statement: "Find the largest sum of any non-empty contiguous part of the array.", example: "Input: [-2, 1, -3, 4, -1, 2]  Output: 5", approach: "At each value, either extend the previous subarray or start again here (Kadane’s algorithm).", complexity: "Time O(n), space O(1)", solution: `def max_subarray(a):
+    return out`,
+        Java: `static int[] runningSum(int[] a) {
+    int[] out = new int[a.length];
+    int total = 0;
+    for (int i = 0; i < a.length; i++) {
+        total += a[i];
+        out[i] = total;
+    }
+    return out;
+}`,
+        "C++": `#include <vector>
+
+std::vector<int> runningSum(const std::vector<int>& a) {
+    std::vector<int> out;
+    int total = 0;
+    for (int x : a) {
+        total += x;
+        out.push_back(total);
+    }
+    return out;
+}`,
+        C: `// The caller provides out, with room for n values.
+void running_sum(const int a[], int n, int out[]) {
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        total += a[i];
+        out[i] = total;
+    }
+}`,
+      } },
+      { level: "Medium", title: "Maximum subarray", statement: "Find the largest sum of any non-empty contiguous part of the array.", example: "Input: [-2, 1, -3, 4, -1, 2]  Output: 5", approach: "At each value, either extend the previous subarray or start again here (Kadane’s algorithm).", complexity: "Time O(n), space O(1)", solution: {
+        Python: `def max_subarray(a):
     best = current = a[0]
     for x in a[1:]:
         current = max(x, current + x)
         best = max(best, current)
-    return best` },
-      { level: "Hard", title: "Trapping rain water", statement: "Given non-negative bar heights of width 1, find how much water they trap.", example: "Input: [4, 2, 0, 3, 2, 5]  Output: 9", approach: "Move two pointers inward. The side with the lower wall is safe to settle, because its water level is already fixed.", complexity: "Time O(n), space O(1)", solution: `def trap(h):
+    return best`,
+        Java: `static int maxSubarray(int[] a) {
+    int best = a[0], current = a[0];
+    for (int i = 1; i < a.length; i++) {
+        current = Math.max(a[i], current + a[i]);
+        best = Math.max(best, current);
+    }
+    return best;
+}`,
+        "C++": `#include <algorithm>
+#include <cstddef>
+#include <vector>
+
+int maxSubarray(const std::vector<int>& a) {
+    int best = a[0], current = a[0];
+    for (std::size_t i = 1; i < a.size(); i++) {
+        current = std::max(a[i], current + a[i]);
+        best = std::max(best, current);
+    }
+    return best;
+}`,
+        C: `int max_subarray(const int a[], int n) {
+    int best = a[0], current = a[0];
+    for (int i = 1; i < n; i++) {
+        current = current + a[i] > a[i] ? current + a[i] : a[i];
+        if (current > best) best = current;
+    }
+    return best;
+}`,
+      } },
+      { level: "Hard", title: "Trapping rain water", statement: "Given non-negative bar heights of width 1, find how much water they trap.", example: "Input: [4, 2, 0, 3, 2, 5]  Output: 9", approach: "Move two pointers inward. The side with the lower wall is safe to settle, because its water level is already fixed.", complexity: "Time O(n), space O(1)", solution: {
+        Python: `def trap(h):
     l, r = 0, len(h) - 1
     left = right = water = 0
     while l < r:
@@ -73,7 +134,59 @@ export const lessons: Record<string, Lesson> = {
             right = max(right, h[r])
             water += right - h[r]
             r -= 1
-    return water` },
+    return water`,
+        Java: `static int trap(int[] h) {
+    int l = 0, r = h.length - 1;
+    int left = 0, right = 0, water = 0;
+    while (l < r) {
+        if (h[l] < h[r]) {
+            left = Math.max(left, h[l]);
+            water += left - h[l];
+            l++;
+        } else {
+            right = Math.max(right, h[r]);
+            water += right - h[r];
+            r--;
+        }
+    }
+    return water;
+}`,
+        "C++": `#include <algorithm>
+#include <vector>
+
+int trap(const std::vector<int>& h) {
+    int l = 0, r = static_cast<int>(h.size()) - 1;
+    int left = 0, right = 0, water = 0;
+    while (l < r) {
+        if (h[l] < h[r]) {
+            left = std::max(left, h[l]);
+            water += left - h[l];
+            l++;
+        } else {
+            right = std::max(right, h[r]);
+            water += right - h[r];
+            r--;
+        }
+    }
+    return water;
+}`,
+        C: `int trap(const int h[], int n) {
+    int l = 0, r = n - 1;
+    int left = 0, right = 0, water = 0;
+    while (l < r) {
+        if (h[l] < h[r]) {
+            if (h[l] > left) left = h[l];
+            water += left - h[l];
+            l++;
+        } else {
+            if (h[r] > right) right = h[r];
+            water += right - h[r];
+            r--;
+        }
+    }
+    return water;
+}`,
+      } },
     ],
   },
   searching: {
