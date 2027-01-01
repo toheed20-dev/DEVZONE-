@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Design tokens: components use these names, never raw hex. */
+@theme {
+  --color-ink: #0d1019;
+  --color-surface: #151a27;
+  --color-line: #273044;
+  --color-text: #e8ebf4;
+  --color-muted: #98a2ba;
+  --color-accent: #8fa8ff;
+  --color-bug: #ff8f8f;
+  --color-fix: #7fd6a4;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; }
+body { background: var(--color-ink); color: var(--color-text); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
