@@ -3,7 +3,7 @@ import { strings } from "./content/strings";
 
 export const languages = ["Python", "Java", "C++", "C"] as const;
 export type Language = (typeof languages)[number];
-export type Problem = { level: "Easy" | "Medium" | "Hard"; title: string; statement: string; example: string; approach: string; complexity: string; solution: string | Record<Language, string> };
+export type Problem = { level: "Easy" | "Medium" | "Hard"; title: string; statement: string; example: string; approach: string; complexity: string; solution: Record<Language, string> };
 export type Lesson = { theory: [string, string][]; exampleTitle: string; code: Record<Language, string>; problems: Problem[] };
 
 export const lessons: Record<string, Lesson> = {
@@ -243,12 +243,35 @@ int trap(const std::vector<int>& h) {
 }`,
     },
     problems: [
-      { level: "Easy", title: "Linear search", statement: "Return the first index of the target, or -1.", example: "Input: [7, 3, 9], 9  Output: 2", approach: "Check items from left to right.", complexity: "Time O(n), space O(1)", solution: `def find(a, target):
+      { level: "Easy", title: "Linear search", statement: "Return the first index of the target, or -1.", example: "Input: [7, 3, 9], 9  Output: 2", approach: "Check items from left to right.", complexity: "Time O(n), space O(1)", solution: {
+        Python: `def find(a, target):
     for i, x in enumerate(a):
         if x == target:
             return i
-    return -1` },
-      { level: "Medium", title: "First occurrence", statement: "In a sorted array with duplicates, return the first index of the target, or -1.", example: "Input: [1, 2, 2, 2, 5], 2  Output: 1", approach: "Binary search for the first value that is not smaller than the target.", complexity: "Time O(log n), space O(1)", solution: `def first(a, target):
+    return -1`,
+        Java: `static int find(int[] a, int target) {
+    for (int i = 0; i < a.length; i++) {
+        if (a[i] == target) return i;
+    }
+    return -1;
+}`,
+        "C++": `#include <vector>
+
+int find(const std::vector<int>& a, int target) {
+    for (int i = 0; i < static_cast<int>(a.size()); i++) {
+        if (a[i] == target) return i;
+    }
+    return -1;
+}`,
+        C: `int find(const int a[], int n, int target) {
+    for (int i = 0; i < n; i++) {
+        if (a[i] == target) return i;
+    }
+    return -1;
+}`,
+      } },
+      { level: "Medium", title: "First occurrence", statement: "In a sorted array with duplicates, return the first index of the target, or -1.", example: "Input: [1, 2, 2, 2, 5], 2  Output: 1", approach: "Binary search for the first value that is not smaller than the target.", complexity: "Time O(log n), space O(1)", solution: {
+        Python: `def first(a, target):
     lo, hi = 0, len(a)
     while lo < hi:
         mid = (lo + hi) // 2
@@ -256,8 +279,40 @@ int trap(const std::vector<int>& h) {
             lo = mid + 1
         else:
             hi = mid
-    return lo if lo < len(a) and a[lo] == target else -1` },
-      { level: "Hard", title: "Split array, smallest largest sum", statement: "Split non-negative integers into at most k contiguous parts so that the largest part sum is as small as possible.", example: "Input: [7, 2, 5, 10, 8], k = 2  Output: 18", approach: "Binary search the limit. For each limit, greedily count the parts needed.", complexity: "Time O(n log S), where S is the total sum; space O(1)", solution: `def split(a, k):
+    return lo if lo < len(a) and a[lo] == target else -1`,
+        Java: `static int firstOccurrence(int[] a, int target) {
+    int lo = 0, hi = a.length;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] < target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo < a.length && a[lo] == target ? lo : -1;
+}`,
+        "C++": `#include <vector>
+
+int firstOccurrence(const std::vector<int>& a, int target) {
+    int n = static_cast<int>(a.size());
+    int lo = 0, hi = n;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] < target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo < n && a[lo] == target ? lo : -1;
+}`,
+        C: `int first_occurrence(const int a[], int n, int target) {
+    int lo = 0, hi = n;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] < target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo < n && a[lo] == target ? lo : -1;
+}`,
+      } },
+      { level: "Hard", title: "Split array, smallest largest sum", statement: "Split non-negative integers into at most k contiguous parts so that the largest part sum is as small as possible.", example: "Input: [7, 2, 5, 10, 8], k = 2  Output: 18", approach: "Binary search the limit. For each limit, greedily count the parts needed.", complexity: "Time O(n log S), where S is the total sum; space O(1)", solution: {
+        Python: `def split(a, k):
     lo, hi = max(a), sum(a)
     while lo < hi:
         limit = (lo + hi) // 2
@@ -270,7 +325,78 @@ int trap(const std::vector<int>& h) {
             hi = limit
         else:
             lo = limit + 1
-    return lo` },
+    return lo`,
+        Java: `static long splitArray(int[] a, int k) {
+    int n = a.length;
+    long lo = 0, hi = 0;
+    for (int i = 0; i < n; i++) {
+        lo = Math.max(lo, a[i]);
+        hi += a[i];
+    }
+    while (lo < hi) {
+        long limit = lo + (hi - lo) / 2;
+        long total = 0;
+        int parts = 1;
+        for (int i = 0; i < n; i++) {
+            if (total + a[i] > limit) {
+                parts++;
+                total = 0;
+            }
+            total += a[i];
+        }
+        if (parts <= k) hi = limit;
+        else lo = limit + 1;
+    }
+    return lo;
+}`,
+        "C++": `#include <vector>
+
+long long splitArray(const std::vector<int>& a, int k) {
+    int n = static_cast<int>(a.size());
+    long long lo = 0, hi = 0;
+    for (int i = 0; i < n; i++) {
+        if (a[i] > lo) lo = a[i];
+        hi += a[i];
+    }
+    while (lo < hi) {
+        long long limit = lo + (hi - lo) / 2;
+        long long total = 0;
+        int parts = 1;
+        for (int i = 0; i < n; i++) {
+            if (total + a[i] > limit) {
+                parts++;
+                total = 0;
+            }
+            total += a[i];
+        }
+        if (parts <= k) hi = limit;
+        else lo = limit + 1;
+    }
+    return lo;
+}`,
+        C: `long long split_array(const int a[], int n, int k) {
+    long long lo = 0, hi = 0;
+    for (int i = 0; i < n; i++) {
+        if (a[i] > lo) lo = a[i];
+        hi += a[i];
+    }
+    while (lo < hi) {
+        long long limit = lo + (hi - lo) / 2;
+        long long total = 0;
+        int parts = 1;
+        for (int i = 0; i < n; i++) {
+            if (total + a[i] > limit) {
+                parts++;
+                total = 0;
+            }
+            total += a[i];
+        }
+        if (parts <= k) hi = limit;
+        else lo = limit + 1;
+    }
+    return lo;
+}`,
+      } },
     ],
   },
 };

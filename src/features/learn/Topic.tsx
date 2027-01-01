@@ -2,24 +2,53 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CodeBlock } from "./CodeBlock";
-import { languages, lessons, type Language } from "./lessons";
+import { languages, lessons, type Language, type Problem } from "./lessons";
 import { useProgress } from "./useProgress";
 
-export function Topic({ slug, name }: { slug: string; name: string }) {
-  const { ready, done, toggle } = useProgress();
-  const [language, setLanguage] = useState<Language>("Python");
-  const [shown, setShown] = useState<string[]>([]);
-  const lesson = lessons[slug];
-  const tabs = (
+function LanguageTabs({ value, onChange }: { value: Language; onChange: (l: Language) => void }) {
+  return (
     <div className="my-3 flex gap-2" role="group" aria-label="Code language">
       {languages.map((l) => (
-        <button key={l} type="button" aria-pressed={l === language} onClick={() => setLanguage(l)}
-          className={`rounded-md border border-line px-3 py-1.5 text-sm ${l === language ? "bg-surface text-text" : "text-muted"}`}>
+        <button key={l} type="button" aria-pressed={l === value} onClick={() => onChange(l)}
+          className={`rounded-md border border-line px-3 py-1.5 text-sm ${l === value ? "bg-surface text-text" : "text-muted"}`}>
           {l}
         </button>
       ))}
     </div>
   );
+}
+
+// Each problem owns its language and visibility, so one never affects another.
+function ProblemSection({ problem: p }: { problem: Problem }) {
+  const [language, setLanguage] = useState<Language>("Python");
+  const [open, setOpen] = useState(false);
+
+  return (
+    <section className="mt-10 border-t border-line pt-6">
+      <h2 className="text-xl font-semibold">{p.level}: {p.title}</h2>
+      <p className="mt-2">{p.statement}</p>
+      <p className="mt-2 font-mono text-sm">{p.example}</p>
+      <p className="mt-2 whitespace-pre-line text-muted">{p.approach}</p>
+      <p className="mt-1 text-sm text-muted">{p.complexity}</p>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+        className="my-3 rounded-md border border-line px-4 py-2 text-sm hover:bg-surface">
+        {open ? "Hide Solution" : "View Solution"}
+      </button>
+      {open && (
+        <>
+          <LanguageTabs value={language} onChange={setLanguage} />
+          <CodeBlock code={p.solution[language]} language={language} />
+        </>
+      )}
+    </section>
+  );
+}
+
+export function Topic({ slug, name }: { slug: string; name: string }) {
+  const { ready, done, toggle } = useProgress();
+  const [language, setLanguage] = useState<Language>("Python");
+  const lesson = lessons[slug];
+
 
   return (
     <article className="max-w-3xl py-12">
@@ -42,30 +71,9 @@ export function Topic({ slug, name }: { slug: string; name: string }) {
             </section>
           ))}
           <h2 className="mt-10 text-xl font-semibold">{lesson.exampleTitle}</h2>
-          {tabs}
+          <LanguageTabs value={language} onChange={setLanguage} />
           <CodeBlock code={lesson.code[language]} language={language} />
-          {lesson.problems.map((p) => {
-            const open = shown.includes(p.level);
-            return (
-              <section key={p.level} className="mt-10 border-t border-line pt-6">
-                <h2 className="text-xl font-semibold">{p.level}: {p.title}</h2>
-                <p className="mt-2">{p.statement}</p>
-                <p className="mt-2 font-mono text-sm">{p.example}</p>
-                <p className="mt-2 whitespace-pre-line text-muted">{p.approach}</p>
-                <p className="mt-1 text-sm text-muted">{p.complexity}</p>
-                <button type="button" aria-expanded={open}
-                  onClick={() => setShown(open ? shown.filter((x) => x !== p.level) : [...shown, p.level])}
-                  className="my-3 rounded-md border border-line px-4 py-2 text-sm hover:bg-surface">
-                  {open ? "Hide Solution" : "View Solution"}
-                </button>
-                {open && (typeof p.solution === "string" ? (
-                  <><p className="mb-2 text-sm text-muted">Python only for now.</p><CodeBlock code={p.solution} language="Python" /></>
-                ) : (
-                  <>{tabs}<CodeBlock code={p.solution[language]} language={language} /></>
-                ))}
-              </section>
-            );
-          })}
+          {lesson.problems.map((p) => <ProblemSection key={p.level} problem={p} />)}
         </>
       )}
     </article>
