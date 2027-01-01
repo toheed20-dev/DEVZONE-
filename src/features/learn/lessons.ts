@@ -15,7 +15,7 @@ export const lessons: Record<string, Lesson> = {
       ["Why use it?", "Any element can be read directly, and neighbouring elements are fast for the CPU to load."],
       ["When to use it?", "When you need ordered data and frequent access by position, with few insertions in the middle."],
       ["How it works", "The address of element i is the start address plus i times the element size."],
-      ["e complexity", "Access O(1). Search O(n). Insert or delete in the middle O(n). Append to a dynamic array: amortised O(1)."],
+      ["Time complexity", "Access O(1). Search O(n). Insert or delete in the middle O(n). Append to a dynamic array: amortised O(1)."],
       ["Space complexity", "O(n) for n elements."],
     ],
     exampleTitle: "Find the largest value in a non-empty array",
