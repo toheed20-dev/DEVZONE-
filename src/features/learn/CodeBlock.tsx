@@ -1,6 +1,6 @@
 import type { Language } from "./lessons";
 
-const words = "def|return|for|in|if|else|elif|while|static|int|const|std|void|static_cast|and|not";
+const words = "def|return|for|in|if|else|elif|while|static|int|const|std|void|static_cast|and|not|bool|boolean|char|true|false|new";
 
 // Small read-only highlighter for our own snippets; no dependency needed.
 export function CodeBlock({ code, language }: { code: string; language: Language }) {
