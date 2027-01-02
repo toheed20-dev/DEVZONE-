@@ -1,5 +1,6 @@
 import { programmingBasics } from "./content/programming-basics";
 import { recursion } from "./content/recursion";
+import { stacks } from "./content/stacks";
 import { sorting } from "./content/sorting";
 import { strings } from "./content/strings";
 
@@ -14,6 +15,7 @@ export const lessons: Record<string, Lesson> = {
   strings,
   sorting,
   recursion,
+  stacks,
   arrays: {
     theory: [
       ["What is it?", "An array stores elements in a contiguous block, each reached by an index starting at 0."],

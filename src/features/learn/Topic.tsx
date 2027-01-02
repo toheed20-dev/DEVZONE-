@@ -89,7 +89,7 @@ export function Topic({ slug, name }: { slug: string; name: string }) {
           <LanguageTabs value={language} onChange={setLanguage} />
           <CodeBlock code={lesson.code[language]} language={language} />
           {lesson.algorithms?.map((a) => <AlgorithmSection key={a.name} algorithm={a} />)}
-          {lesson.problems.map((p) => <ProblemSection key={p.level} problem={p} />)}
+          {lesson.problems.map((p) => <ProblemSection key={p.title} problem={p} />)}
         </>
       )}
     </article>
