@@ -1,6 +1,7 @@
 import { programmingBasics } from "./content/programming-basics";
 import { queues } from "./content/queues";
 import { recursion } from "./content/recursion";
+import { trees } from "./content/trees";
 import { stacks } from "./content/stacks";
 import { linkedLists } from "./content/linked-lists";
 import { sorting } from "./content/sorting";
@@ -18,6 +19,7 @@ export const lessons: Record<string, Lesson> = {
   sorting,
   recursion,
   stacks,
+  trees,
   queues,
   "linked-lists": linkedLists,
   arrays: {
