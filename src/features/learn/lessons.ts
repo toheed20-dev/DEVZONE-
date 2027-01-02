@@ -3,6 +3,7 @@ import { queues } from "./content/queues";
 import { recursion } from "./content/recursion";
 import { trees } from "./content/trees";
 import { stacks } from "./content/stacks";
+import { dynamicProgramming } from "./content/dynamic-programming";
 import { graphs } from "./content/graphs";
 import { linkedLists } from "./content/linked-lists";
 import { sorting } from "./content/sorting";
@@ -22,6 +23,7 @@ export const lessons: Record<string, Lesson> = {
   stacks,
   trees,
   graphs,
+  "dynamic-programming": dynamicProgramming,
   queues,
   "linked-lists": linkedLists,
   arrays: {
